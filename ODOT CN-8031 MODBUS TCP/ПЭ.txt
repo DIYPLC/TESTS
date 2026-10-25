@@ -1,22 +1,5 @@
 Перечень элементов www.odotautomation.com
 
-Поставщик1:
-https://www.consys.ru/
-Поставщик2:
-https://modbus.pro/
-Поставщик3:
-https://russian.alibaba.com/product-detail/16-channel-digital-input-24VDC-Sink-1600343830699.html
-
-Цены 2022г.
-PROFINET ADAPTER    ODOT CN-8032    22050,6 руб
-16DI 24VDC SINK     ODOT CT-121F    6820    руб
-16DO 24VDC SOURCE   ODOT CT-222F    7678    руб
-8AI 4-20mA 15bit    ODOT CT-3238    14828   руб
-4AO 4-20mA 16bit    ODOT CT-4234    13596   руб
-TERMINAL MODULE     ODOT CT-5801    3080    руб
-
-Решение модули удаленного ввода вывода для SIEMENS.
-
 Наименование   : ПЛК.
 Заказной номер : ODOT CP-9131
 Количество     : 1шт.

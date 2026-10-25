@@ -1,0 +1,134 @@
+﻿Архитектура SOFT PLC.
++-<->- MODBUS TCP server
+|
++-<->- MODBUS TCP client -<->- MS SQL client python3 pyodbc -<->- MS SQL server
+|
++-<->- MODBUS TCP client - SCADA WinCC
+|
++-<->- MODBUS TCP client - HMI ELHART ECP-10 
+|
++-<->- MODBUS TCP client -<->- HMI python3 tkinter
+|
++-<->- MODBUS TCP client -<->- S7 client python3 snap7 -<->- PLC SIEMENS SIMATIC S7
+|
++-<->- MODBUS TCP client -<->- OPC UA client python3 freeopcua -<->- PLC CODESYS V3
+|
++-<->- MODBUS TCP client -<->- AB client python3 pycomm3 -<->- PLC Allen Bradley
+|
++-<->- MODBUS TCP client -<->- MODBUS TCP client  -<->- REMOTE IO ODOT CN-8031
+|
++-<->- MODBUS TCP client -<->- SOFT PLC -<->- user python3 Task1.py, user gcc Task2.c
+|
++-<->- MODBUS TCP client -<->- SOFT PLC -<->- services: watchdog, RTC, blink, uptime, RETAIN
+
+---------------------------------------------------------------------------------------------
+
+MODBUS TCP server (slave)
+IP ADDRESS = 0.0.0.0
+TCP PORT = 502
+MODBUS ADDRESS = 1
+MODBUS function 3 read_holding_register
+MODBUS function 16 write multiple holding registers
+HOLDING REGISTER uint16 default data type
+
+---------------------------------------------------------------------------------------------
+
+SOFT PLC Предназначен для замены WinCC IndustrialDataBridge (IDB) и небольших систем мониторинга и учета.
+На базе IPC TCP SOKET приложение можно выполнять одновременно на нескольких компьютерах по сети.
+Модульная архитектура позволит сделать прототип на python, а потом по частям переписывать модули на си.
+MODBUS TCP server на базе select() в корне решает вопросы с синхронизацией запросов чтения записи.
+MODBUS TCP server если нужно для ускорения можно заменить на MODBUS UDP server
+
+---------------------------------------------------------------------------------------------
+
+Межпроцессное взаимодействие (IPC) для IDB2:
+
+   MODBUS TCP client (WinCC)
+    |
+    V
++--MODBUS TCP server
+|
++->MODBUS TCP client ->- SOFT PLC SUPERVIZOR WATCHDOG
+|
++->MODBUS TCP client ->- ODBC client ->- MS SQL SERVER
+
+---------------------------------------------------------------------------------------------
+
+Последовательность запуска и циклической проверки работы для IDB2:
+pyw файл для работы в фоновом режиме.
+
+OS вызов при включении и периодически каждые 5 минут.
+   |
+   V
+START_SOFT_PLC.bat |.sh
+   |
+   V
+__main__.pyw
+   |
+   V
+MODBUS_TCP_SERVER.pyw
+   |
+   V
+SOFT_PLC.pyw
+   |
+   V
+LINK_MS_SQL_SERVER.pyw
+   |
+   V
+SCADA WinCC
+
+---------------------------------------------------------------------------------------------
+
+Модули в процессе работы и направление потоков данных для IDB2:
+
+   SCADA WinCC
+    |
+    V
++--MODBUS_TCP_SERVER.pyw
+|   |
+|   V
+|  LINK_MS_SQL_SERVER.pyw
+| 
++->SOFT_PLC.pyw
+
+---------------------------------------------------------------------------------------------
+
+TODO Карта регистров MODBUS.
+GLOBAL VAR
+// Системные переменные ПЛК
+// Переменные только для чтения.
+HR0 bool Reset            ; // Флаг первого скана ПЛК.
+HR1 bool Blink1000ms      ; // Флаг меандр период 1000ms
+HR2-3 uint32_t Uptime_s     ; // Время работы ПЛК [с].
+uint32_t Uptime_ms    ; // Время работы ПЛК [мс].
+uint32_t Uptime_days  ; // Время работы ПЛК [дни].
+uint32_t millis_ms    ; // Время работы ПЛК [мс].
+float    Ts           ; // Время предидущего скана ПЛК [с].
+uint32_t Ts_ms        ; // Время предидущего скана ПЛК [мс].
+uint32_t Ts_ms_max    ; // Максимальное время скана ПЛК [мс].
+uint32_t ErrorCode    ; // Код ошибки.
+// RTC
+uint16_t Year;        // RTC.
+uint8_t Month;        // RTC.
+uint8_t Day;          // RTC.
+uint8_t Weekday;      // RTC.
+uint8_t Hour;         // RTC.
+uint8_t Minutes;      // RTC.
+uint8_t Seconds;      // RTC.
+uint16_t Millisecond; // TODO
+uint64_t UnixTime;    // TODO
+// Ввод вывод ПЛК.
+// Переменные только для чтения.
+bool Di0; // USER BUTTON.
+bool Di1; // Дискретный вход ПЛК.
+// Переменные только для записи.
+bool Do0; // USER LED.
+bool Do1; // Дискретный выход ПЛК.
+// Переменные только для чтения.
+uint16_t Ai1; // Аналоговый вход ПЛК.
+uint16_t Ai2; // Аналоговый вход ПЛК.
+// Переменные только для записи.
+uint16_t Ao1; // Аналоговый выход ПЛК.
+uint16_t Ao2; // Аналоговый выход ПЛК.
+
+---------------------------------------------------------------------------------------------
