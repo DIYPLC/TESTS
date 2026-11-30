@@ -1,79 +1,95 @@
 ﻿#!/bin/bash
+# debian
+# sudo apt update && sudo apt upgrade
 
-echo "install software"
-sudo apt-get update && sudo apt-get dist-upgrade
-sudo apt update && sudo apt upgrade
+# tui basic
+sudo apt-get update
+sudo apt-get install -y gcc
+sudo apt-get install -y g++
+sudo apt-get install -y gdb
+sudo apt-get install -y make
+sudo apt-get install -y python3
+sudo apt-get install -y python3-full
+sudo apt-get install -y python3-pip
+sudo apt-get install -y pipx
+sudo apt-get install -y git
+sudo apt-get install -y gh
+sudo apt-get install -y mc
+sudo apt-get install -y tcc
+sudo apt-get install -y strace
+sudo apt-get install -y ltrace
+sudo apt-get install -y zsh
+sudo apt-get install -y nano
+sudo apt-get install -y vim
+sudo apt-get install -y htop
+sudo apt-get install -y git
+sudo apt-get install -y tmux
+sudo apt-get install -y 7zip
+sudo apt-get install -y gnupg
+sudo apt-get install -y rsync
+sudo apt-get install -y wget
+sudo apt-get install -y lynx
+sudo apt-get install -y cmatrix
 
-sudo apt update
-sudo apt install gcc
-sudo apt install g++
-sudo apt install make
-sudo apt install git
-sudo apt install gh
-sudo apt install vim
-sudo apt install emacs
-sudo apt install htop
-sudo apt install cmatrix
-sudo apt install mc
-sudo apt install tmux
-sudo apt install p7zip-full
-sudo apt install gnupg
-sudo apt install rsync
-sudo apt install traceroute
-sudo apt install net-tools
-sudo apt install nmap
-sudo apt install wifite
-sudo apt install qbittorrent-nox
-sudo apt install dosbox
+# tui optional
+sudo apt-get install -y emacs
+sudo apt-get install -y traceroute
+sudo apt-get install -y net-tools
+sudo apt-get install -y nmap
+sudo apt-get install -y info
+sudo apt-get install -y tree
+sudo apt-get install -y lshw
+sudo apt-get install -y openssh-server
 
-sudo apt install info
-sudo apt install gparted
-sudo apt install tree
-sudo apt install lshw
+# gui basic
+sudo apt-get install -y geany
+sudo apt-get install -y python3-tk
+sudo apt-get install -y idle
+sudo apt-get install -y arduino
+sudo apt-get install -y vlc
+sudo apt-get install -y scilab
+sudo apt-get install -y firefox-esr
+sudo apt-get install -y libreoffice
+sudo apt-get install -y librecad
+sudo apt-get install -y freecad
 
-sudo apt install python3-full
-sudo apt install python3-pip
-sudo apt install python3-tk
-sudo apt install pipx
-sudo apt install idle
-
-sudo apt install arduino
-sudo apt install vlc
-sudo apt install freecad
-sudo apt install wine
-sudo apt install scilab
-
-
-echo "ubuntu software"
+# gui optional
+sudo apt-get install -y wine
+sudo apt-get install -y libvirt
+sudo apt-get install -y libvirt-kvm
+sudo apt-get install -y libvirt-qemu
+sudo apt-get install -y docker-engine
+sudo apt-get install -y x11vnc
+sudo apt-get install -y okular
+sudo apt-get install -y ffmpeg
+sudo apt-get install -y gparted
+sudo apt-get install -y cppcheck
+sudo apt-get install -y wifite
+sudo apt-get install -y qbittorrent-nox
+sudo apt-get install -y dosbox
 # dpkg менеджер пакетов
 # snapd менеджер пакетов
 # aptitude менеджер пакетов
-tcpdump
-Wireshark
-strace
-latex
-OBS Studio
-LibreCAD
-libreoffice
-Cura
-KiCAD
-gimp
-InkScape
-pinta
-VirtualBox
-Telegram Desktop
-Jami
-nano
-sublime-text
-geany
-Eclipse
-chromium
-transmission
-uget
-putty
-Jupyter Notebook
-pycharm communiti edition
-
+# tcpdump
+# Wireshark
+# latex
+# OBS Studio
+# Cura
+# KiCAD
+# gimp
+# InkScape
+# pinta
+# VirtualBox
+# Telegram Desktop
+# Jami
+# sublime-text
+# Eclipse
+# chromium
+# transmission
+# uget
+# putty
+# Jupyter Notebook
+# pycharm communiti edition
 
 # Копирование исходных кодов
 git clone https://github.com/DIYPLC/LIB_PLC.git
