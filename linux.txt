@@ -93,6 +93,14 @@ sudo apt-get install -y dosbox
 # Jupyter Notebook
 # pycharm communiti edition
 
+# Пример (проверить!) скачивания и сборки программы из исходных кодов.
+sudo apt update                                        # online обновить списки пакетов
+sudo apt-get build-dep -y tcc                          # online инструменты для сборки
+sudo apt-get source tcc                                # online скачать исходники TCC
+sudo cd tcc-*                                          # offline зайти в папку исходников
+sudo dpkg-buildpackage -us -uc -b                      # offline собрать .deb
+sudo dpkg -i ../tcc_*.deb                              # offline установить пакет
+
 # Копирование исходных кодов
 git clone https://github.com/DIYPLC/LIB_PLC.git
 git clone https://github.com/DIYPLC/DIY_PLC.git
@@ -201,19 +209,19 @@ pip3 install pyinstaller
 pip3 install pyftpdlib
 pip3 install icmplib
 
-pip3 download --dest pyodbc/ pyodbc
-pip3 download --dest python-snap7/ python-snap7
-pip3 download --dest freeopcua/ freeopcua
-pip3 download --dest opcua-client/ opcua-client
-pip3 download --dest pyserial/ pyserial
-pip3 download --dest minimalmodbus/ minimalmodbus
-pip3 download --dest modbus_tk/ modbus_tk
-pip3 download --dest pycomm3/ pycomm3
-pip3 download --dest numpy/ numpy
-pip3 download --dest matplotlib/ matplotlib
-pip3 download --dest pyinstaller/ pyinstaller
-pip3 download --dest pyftpdlib/ pyftpdlib
-pip3 download --dest icmplib/ icmplib
+pip3 download --dest pypi_offline/pyodbc/ pyodbc
+pip3 download --dest pypi_offline/python-snap7/ python-snap7
+pip3 download --dest pypi_offline/freeopcua/ freeopcua
+pip3 download --dest pypi_offline/opcua-client/ opcua-client
+pip3 download --dest pypi_offline/pyserial/ pyserial
+pip3 download --dest pypi_offline/minimalmodbus/ minimalmodbus
+pip3 download --dest pypi_offline/modbus_tk/ modbus_tk
+pip3 download --dest pypi_offline/pycomm3/ pycomm3
+pip3 download --dest pypi_offline/numpy/ numpy
+pip3 download --dest pypi_offline/matplotlib/ matplotlib
+pip3 download --dest pypi_offline/pyinstaller/ pyinstaller
+pip3 download --dest pypi_offline/pyftpdlib/ pyftpdlib
+pip3 download --dest pypi_offline/icmplib/ icmplib
 
 pip3 download --dest pyodbc/ --only-binary=:all: --platform win32 pyodbc
 pip3 download --dest pyodbc/ --only-binary=:all: --platform win_amd64 pyodbc
