@@ -608,7 +608,7 @@ static bool write_multiple_holding_register_uint16(ModbusTcpMaster *self, int mo
 static bool write_multiple_holding_register_float32(ModbusTcpMaster *self, int modbus_address,
                                                     int register_address, float register_value)
 {
-    uint8_t tx_adu[19];
+    uint8_t tx_adu[17];
     uint8_t rx_adu[MODBUS_RECV_BUFFER_SIZE];
     int rx_len;
     int error = 0;
@@ -619,7 +619,6 @@ static bool write_multiple_holding_register_float32(ModbusTcpMaster *self, int m
     uint16_t tx_register_value1, tx_register_value2;
     uint32_t fbits;
     uint8_t fb[4];
-    int i;
 
     self->Transaction_counter = (uint16_t)(self->Transaction_counter + 1);
     tx_transaction_id = self->Transaction_counter;
@@ -652,11 +651,10 @@ static bool write_multiple_holding_register_float32(ModbusTcpMaster *self, int m
     put_u8(tx_adu, 12, tx_byte_count);
     put_u16_be(tx_adu, 13, tx_register_value1);
     put_u16_be(tx_adu, 15, tx_register_value2);
-    (void)i;
 
-    if (send_all(self->client_socket, tx_adu, 19) < 0) {
+    if (send_all(self->client_socket, tx_adu, 17) < 0) {
         fprintf(stderr, "[ERROR] write multiple holding register\n");
-        print_adu(tx_adu, 19);
+        print_adu(tx_adu, 17);
         return true;
     }
 
@@ -681,12 +679,12 @@ static bool write_multiple_holding_register_float32(ModbusTcpMaster *self, int m
         error = error || (rx_register_count != tx_register_count);
         if (error) {
             fprintf(stderr, "[ERROR] write multiple holding register\n");
-            print_adu(tx_adu, 19);
+            print_adu(tx_adu, 17);
             print_adu(rx_adu, rx_len);
         }
     } else {
         fprintf(stderr, "[ERROR] write multiple holding register\n");
-        print_adu(tx_adu, 19);
+        print_adu(tx_adu, 17);
         print_adu(rx_adu, rx_len);
         error = 1;
     }
