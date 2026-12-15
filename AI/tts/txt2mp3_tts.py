@@ -48,7 +48,7 @@ txt2mp3-tts — графическая программа преобразова
 TODO backend frontend cross platform windows/linux
 TODO разделение на backend и frontend
 TODO портировать windows
-TODO портировать на c++ gt
+TODO портировать на c++ Qt
 ***
 
 ============================================================================
