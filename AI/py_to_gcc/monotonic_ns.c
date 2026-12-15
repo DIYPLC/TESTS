@@ -18,8 +18,8 @@
 #define _POSIX_C_SOURCE 199309L /* clock_gettime, CLOCK_MONOTONIC      */
 
 #include <stdint.h>        /* int64_t                                   */
-#include "monotonic_ns.h"  /* int64_t monotonic_ns (void)               */
 #include <time.h>          /* struct timespec, clock_gettime            */
+#include "monotonic_ns.h"  /* int64_t monotonic_ns (void)               */
 
 /* Множитель: число наносекунд в одной секунде (10^9). */
 #define NSEC_PER_SEC INT64_C(1000000000)

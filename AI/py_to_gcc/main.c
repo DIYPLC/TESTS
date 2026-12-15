@@ -22,9 +22,9 @@
 #define _POSIX_C_SOURCE 199309L /* nanosleep                            */
 
 #include <stdint.h>        /* int64_t                                   */
-#include "monotonic_ns.h"  /* int64_t monotonic_ns (void)               */
 #include <time.h>          /* struct timespec, nanosleep                */
 #include <stdio.h>         /* printf                                    */
+#include "monotonic_ns.h"  /* int64_t monotonic_ns (void)               */
 
 /*
  * demo_usage — пример использования monotonic_ns(): измеряет время
