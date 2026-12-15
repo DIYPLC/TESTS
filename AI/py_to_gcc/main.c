@@ -1,29 +1,29 @@
 /*
  * main.c — точка входа с примером использования monotonic_ns().
  *
- * Сборка из трёх файлов: main.c, monotonic_ns.c, monotonic_ns.h.
+ * Сборка из четырёх файлов: main.c, sleep_ns.c, monotonic_ns.c и
+ * заголовков sleep_ns.h, monotonic_ns.h.
  *
  * Пример компиляции и вызова из командной строки:
  *
- *   gcc -std=c11 -Wall -Wextra -O2 -o monotonic_ns main.c monotonic_ns.c
+ *   gcc -std=c11 -Wall -Wextra -O2 -o monotonic_ns \
+ *       main.c sleep_ns.c monotonic_ns.c
  *   ./monotonic_ns
  *
  * Командная строка, оптимизированная для отладки (без оптимизаций,
  * с включёнными предупреждениями и отладочными символами):
  *
  *   gcc -std=c11 -g3 -O0 -Wall -Wextra -pedantic -o monotonic_ns \
- *       main.c monotonic_ns.c
+ *       main.c sleep_ns.c monotonic_ns.c
  *   gdb ./monotonic_ns          (запуск отладчика)
  *   valgrind ./monotonic_ns     (проверка утечек и ошибок памяти)
  *
  * Лицензия: GNU GPL v2 или более поздняя версия.
    */
 
-#define _POSIX_C_SOURCE 199309L /* nanosleep                            */
-
 #include <stdint.h>        /* int64_t                                   */
-#include <time.h>          /* struct timespec, nanosleep                */
 #include <stdio.h>         /* printf                                    */
+#include "sleep_ns.h"      /* int sleep_ns (uint64_t)                   */
 #include "monotonic_ns.h"  /* int64_t monotonic_ns (void)               */
 
 /*
@@ -35,16 +35,13 @@
 static void
 demo_usage (void)
 {
-  struct timespec req;  /* запрос паузы для nanosleep              */
   int64_t t0, t1;       /* показания часов до и после фрагмента     */
 
   t0 = monotonic_ns ();   /* начальное показание                    */
 
   /* Моделируем «полезную работу» паузой в 150 мс (150 000 000 нс),
    * чтобы интервал был заметно больше нуля. */
-  req.tv_sec = 0;
-  req.tv_nsec = 150000000L;
-  (void) nanosleep (&req, NULL);
+  (void) sleep_ns (150000000ULL);
 
   t1 = monotonic_ns ();   /* показание после «работы»               */
 
