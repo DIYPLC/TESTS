@@ -1,5 +1,5 @@
 /*
- * monotonic.c — аналог функции time.monotonic_ns() из Python на чистом C.
+ * monotonic_ns.c — аналог функции time.monotonic_ns() из Python на чистом C.
  *
  * Функция возвращает целое число наносекунд, прошедших с некоего
  * произвольного момента времени (эпохи монотонных часов). Значение не
@@ -12,34 +12,27 @@
  *   - Возвращаемое значение: int64_t (до ~292 лет от эпохи часов, после
  *     чего наступает переполнение; на практике этого достаточно).
  *
- * Пример компиляции из командной строки:
+ * Пример компиляции и вызова из командной строки:
  *
- *   gcc -std=c11 -Wall -Wextra -O2 -o monotonic monotonic.c
+ *   gcc -std=c11 -Wall -Wextra -O2 -o monotonic_ns monotonic_ns.c
+ *   ./monotonic_ns
  *
- * Пример совместной компиляции с тестовой программой:
+ * Командная строка, оптимизированная для отладки (без оптимизаций,
+ * с включёнными предупреждениями и отладочными символами):
  *
- *   gcc -std=c11 -Wall -Wextra -O2 -o demo monotonic.c demo_main.c
- *   ./demo
+ *   gcc -std=c11 -g3 -O0 -Wall -Wextra -pedantic -o monotonic_ns monotonic_ns.c
+ *   gdb ./monotonic_ns          (запуск отладчика)
+ *   valgrind ./monotonic_ns     (проверка утечек и ошибок памяти)
  *
  * Лицензия: GNU GPL v2 или более поздняя версия.
   */
 
-/*
-Промт:
-Перепеши на чистый си функцию из пайтона time.monotonic_ns().
--Операционная система Debian.
--Компилятор gcc.
--Добавить комментарии на русском языке.
--Отформатировать код в стиле gnu code style.
--Добавить лицензию gnu gpl 2+.
--Добавь в комментарии пример компиляции из командной строки.
--Использовать типы данных из stdint.h
-*/
+#define _POSIX_C_SOURCE 199309L /* clock_gettime, CLOCK_MONOTONIC,     */
+                                /* nanosleep                           */
 
-#define _POSIX_C_SOURCE 199309L /* clock_gettime, CLOCK_MONOTONIC */
-
-#include <time.h>    /* struct timespec, clock_gettime                  */
-#include <stdint.h>  /* int64_t                                         */
+#include <time.h>    /* struct timespec, clock_gettime, nanosleep      */
+#include <stdint.h>  /* int64_t                                        */
+#include <stdio.h>   /* printf                                         */
 
 /* Множитель: число наносекунд в одной секунде (10^9). */
 #define NSEC_PER_SEC INT64_C(1000000000)
@@ -76,4 +69,46 @@ monotonic_ns (void)
   nanoseconds += (int64_t) ts.tv_nsec;
 
   return nanoseconds;
+}
+
+/*
+ * demo_usage — пример использования monotonic_ns(): измеряет время
+ * выполнения фрагмента кода.
+ *
+ * печатает интервал в наносекундах и в секундах.
+ */
+static void
+demo_usage (void)
+{
+  struct timespec req;  /* запрос паузы для nanosleep              */
+  int64_t t0, t1;       /* показания часов до и после фрагмента     */
+
+  t0 = monotonic_ns ();   /* начальное показание                    */
+
+  /* Моделируем «полезную работу» паузой в 150 мс (150 000 000 нс),
+   * чтобы интервал был заметно больше нуля. */
+  req.tv_sec = 0;
+  req.tv_nsec = 150000000L;
+  (void) nanosleep (&req, NULL);
+
+  t1 = monotonic_ns ();   /* показание после «работы»               */
+
+  /* Интервал: разность показаний монотонных часов, наносекунды. */
+  {
+    int64_t delta = t1 - t0;
+
+    printf ("start  = %lld нс\n", (long long)t0);
+    printf ("stop   = %lld нс\n", (long long)t1);
+    printf ("delta  = %lld нс\n", (long long)delta);
+    printf ("delta  = %g с\n", (double)delta / 1.0e9);
+  }
+}
+
+/* Точка входа: вызывает monotonic_ns() и показывает типовое применение. */
+int
+main (void)
+{
+  printf ("монотонные часы, наносекунды:\n");
+  demo_usage ();
+  return 0;
 }
