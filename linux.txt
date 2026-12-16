@@ -4,10 +4,12 @@
 
 # tui basic
 sudo apt-get update
+sudo apt-get install -y build-essential
 sudo apt-get install -y gcc
 sudo apt-get install -y g++
 sudo apt-get install -y gdb
 sudo apt-get install -y make
+sudo apt-get install -y cgdb
 sudo apt-get install -y python3
 sudo apt-get install -y python3-full
 sudo apt-get install -y python3-pip
