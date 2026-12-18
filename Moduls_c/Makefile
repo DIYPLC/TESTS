@@ -1,4 +1,4 @@
-#  Makefile автоматическая сборка тестовой программы gitverse_test.out
+#  Makefile автоматическая сборка тестовой программы gcc_test.out
 
 # ----------------------------------------------------------------------------
 #  ЦЕЛЬ ПО УМОЛЧАНИЮ: all
@@ -46,7 +46,7 @@ all:
 #   -o <файл>    — задать имя выходного файла
 #
 # Автоматические переменные: $@ — имя цели, $^ — все файлы-предпосылки.
-	gcc -Wall -Wextra -Wpedantic -g3 -O0 -static -o gitverse_test.out *.o
+	gcc -Wall -Wextra -Wpedantic -g3 -O0 -static -o gcc_test.out *.o
 
 # Запуск
-	./gitverse_test.out
+	./gcc_test.out

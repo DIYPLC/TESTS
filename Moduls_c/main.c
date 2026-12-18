@@ -6,7 +6,7 @@ cd ./Tests/Moduls_c/
 make
 
 # find pid process
-ps -ef | grep gitverse_test.out
+ps -ef | grep gcc_test.out
 # connect, print var, disconnect
 sudo gdb -pid 51804 -batch -ex "print GV" -ex detach
 
