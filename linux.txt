@@ -109,16 +109,16 @@ git clone https://github.com/DIYPLC/DIY_PLC.git
 git clone https://github.com/DIYPLC/HMI_PLC.git
 git clone https://github.com/DIYPLC/Tests.git
 
+wget https://github.com/DIYPLC/LIB_PLC/archive/refs/heads/main.zip
+wget https://github.com/DIYPLC/DIY_PLC/archive/refs/heads/main.zip
+wget https://github.com/DIYPLC/HMI_PLC/archive/refs/heads/main.zip
+wget https://github.com/DIYPLC/TESTS/archive/refs/heads/main.zip
+
 git clone https://github.com/torvalds/linux.git
 git clone https://github.com/python/cpython.git
 git clone https://github.com/python/peps.git
 git clone https://github.com/gcc-mirror/gcc.git
 git clone https://github.com/mirror/make.git
-
-wget https://github.com/DIYPLC/LIB_PLC/archive/refs/heads/main.zip
-wget https://github.com/DIYPLC/DIY_PLC/archive/refs/heads/main.zip
-wget https://github.com/DIYPLC/HMI_PLC/archive/refs/heads/main.zip
-wget https://github.com/DIYPLC/TESTS/archive/refs/heads/main.zip
 
 Просмотр содержимого ранее удаленных файлов в репозитории.
 usr@pc:~/DIY_PLC/.git$ git log --graph --decorate
@@ -196,9 +196,14 @@ deb.debian.org
 LXDE
 snapshot
 
-sudo apt install python3-pyodbc # new pep
+# Linux debian with PEP 668
+sudo apt update
+sudo apt install libsnap7-1 libsnap7-dev
+python3 -m venv venv
+source venv/bin/activate
 pip3 install pyodbc
 pip3 install python-snap7
+pip3 install opcua
 pip3 install freeopcua
 pip3 install opcua-client
 pip3 install pyserial
@@ -209,10 +214,12 @@ pip3 install numpy
 pip3 install matplotlib
 pip3 install pyinstaller
 pip3 install pyftpdlib
-pip3 install icmplib
+pip3 install gdbgui #python3 -m gdbgui nano
 
+# Offline copy pypi
 pip3 download --dest pypi_offline/pyodbc/ pyodbc
 pip3 download --dest pypi_offline/python-snap7/ python-snap7
+pip3 download --dest pypi_offline/opcua/ opcua
 pip3 download --dest pypi_offline/freeopcua/ freeopcua
 pip3 download --dest pypi_offline/opcua-client/ opcua-client
 pip3 download --dest pypi_offline/pyserial/ pyserial
@@ -224,7 +231,9 @@ pip3 download --dest pypi_offline/matplotlib/ matplotlib
 pip3 download --dest pypi_offline/pyinstaller/ pyinstaller
 pip3 download --dest pypi_offline/pyftpdlib/ pyftpdlib
 pip3 download --dest pypi_offline/icmplib/ icmplib
+pip3 download --dest pypi_offline/gdbgui/ gdbgui
 
+# pyodbc offline install for Win7 32bit Python 3.7.0rc1
 pip3 download --dest pyodbc/ --only-binary=:all: --platform win32 pyodbc
 pip3 download --dest pyodbc/ --only-binary=:all: --platform win_amd64 pyodbc
 pip3 download --dest pyodbc/ --only-binary=:all: --platform manylinux2014_x86_64 pyodbc
@@ -233,11 +242,6 @@ pip3 download --dest pyodbc/ --only-binary=:all: --python-version 37 --platform 
 pip3 download --dest pyodbc/ --only-binary=:all: --python-version 37 --platform win_amd64 pyodbc==4.0.39
 pip3 download --dest pyodbc/ --only-binary=:all: --python-version 314 --platform win_amd64 pyodbc==5.3.0
 pip3 download --dest python-snap7/ --only-binary=:all: --python-version 310 --platform win_amd64 python-snap7==3.0.0
-
-# for debian
-pipx install pyftpdlib
-
-# pyodbc offline install for Win7 32bit Python 3.7.0rc1
 C:\pyodbc\pyodbc-4.0.30-cp37-cp37m-win32.whl
 C:\pyodbc>pip install --no-index --find-links C:\pyodbc pyodbc
 
