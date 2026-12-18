@@ -1,8 +1,8 @@
 /*
 # download
-git clone git clone https://github.com/DIYPLC/Tests.git
+git clone https://github.com/DIYPLC/Tests.git
 # compile and run
-cd ./TEST/Moduls_c
+cd ./Tests/Moduls_c/
 make
 
 # find pid process
