@@ -214,6 +214,7 @@ pip3 install numpy
 pip3 install matplotlib
 pip3 install pyinstaller
 pip3 install pyftpdlib
+pip3 install icmplib
 pip3 install gdbgui #python3 -m gdbgui nano
 
 # Offline copy pypi
